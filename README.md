@@ -1,115 +1,147 @@
+
 # EXP-3-Adder-sub
-## Design and Verification of Half Adder and Half Subtractor
-### Aim
-To design and verify basic one-bit arithmetic circuits using Verilog HDL.
-### Theory / Synopsis
-A Half Adder adds two single-bit binary numbers, A and B, and produces a Sum and a Carry output. A Half Subtractor subtracts one single-bit binary number B from another A, producing a Difference and a Borrow output. Both circuits are purely combinational and form the basic building blocks of larger arithmetic units such as Full Adders and Full Subtractors.
-Boolean Functions
-Half Adder:
-•	Sum = A ⊕ B
-•	Carry = A . B
-Half Subtractor:
-•	Difference = A ⊕ B
-•	Borrow = A' . B
 
-### Files to be Created
-File name	Purpose
-half_add_sub.v	Arithmetic-circuit RTL
-half_add_sub_tb.v	Stimulus and VCD generation
+## EXPERIMENT 3
+### DESIGN AND VERIFICATION OF HALF ADDER AND HALF SUBTRACTOR
 
-### Verilog Program
+## Aim
+
+To construct one-bit Half Adder and Half Subtractor circuits using Verilog HDL and examine their operation through simulation.
+
+## Theory / Overview
+
+A Half Adder is a combinational circuit used to perform the addition of two binary inputs, A and B. It generates two outputs: Sum and Carry.
+
+A Half Subtractor performs the subtraction of input B from input A. Its outputs are Difference and Borrow.
+
+These circuits are fundamental components of digital arithmetic systems and are used in designing more advanced circuits such as Full Adders and Full Subtractors.
+
+## Boolean Expressions
+
+**Half Adder**
+
+- Sum = A ⊕ B
+- Carry = A · B
+
+**Half Subtractor**
+
+- Difference = A ⊕ B
+- Borrow = A' · B
+
+## Files Used
+
+| File Name | Description |
+|---|---|
+| half_add_sub.v | Contains the Half Adder and Half Subtractor design |
+| half_add_sub_tb.v | Provides input combinations and generates waveform data |
+| half_add_sub.vcd | Stores simulation waveform information |
+
+## Verilog Program
+
+```verilog
 ```
+
+## Testbench Program
+
+```verilog
 ```
-### Testbench Program
 
+## Truth Table
 
-### Truth Table
+The truth table illustrates the output values of both arithmetic circuits for every possible combination of the two inputs.
 
+<img width="645" height="87" alt="Truth Table" src="https://github.com/user-attachments/assets/37e33bb3-d647-45d5-b610-c255d7e41b8b" />
 
-<img width="645" height="87" alt="TT3" src="https://github.com/user-attachments/assets/37e33bb3-d647-45d5-b610-c255d7e41b8b" />
+## Simulation Procedure
 
-### Simulation Procedure
+### STEP 1 – Launch Terminal
 
-STEP 1 – Open Terminal
-Open a terminal in the experiment folder.
+Open the Linux terminal and navigate to the directory containing the Verilog source files.
 
-STEP 2 – Load Synopsys Environment
+### STEP 2 – Configure Synopsys Environment
+
+Run the following command:
+
+```bash
 source /synopsys/start.sh
+```
 
-STEP 3 – Compile Using VCS
+### STEP 3 – Compile the Design
+
+Use the VCS compiler to compile both files:
+
+```bash
 vcs half_add_sub.v half_add_sub_tb.v -full64
-If compilation is successful, VCS generates the simulation executable:
-simv
+```
 
-STEP 4 – Run Simulation
+On successful compilation, the executable named `simv` will be created.
+
+### STEP 4 – Execute the Simulation
+
+Start the simulation with:
+
+```bash
 ./simv
-The terminal displays the input combinations and corresponding outputs Sum, Carry, Diff, and Borrow.
-A VCD waveform file is also generated:
-half_add_sub.vcd
+```
 
-STEP 5 – Open DVE
-dve -full64
-Other option
+The terminal displays the input values along with Sum, Carry, Difference and Borrow outputs.
+
+The simulation also produces the waveform file:
+
+`half_add_sub.vcd`
+
+### STEP 5 – Start DVE
+
+Launch the Synopsys waveform viewer:
+
+```bash
 dve -full64 &
-A DVE environment will open.
+```
 
-DVE Waveform Verification
-In DVE:
-•	Open the testbench hierarchy.
-•	Locate the signals:
-o	A
-o	B
-o	Sum
-o	Carry
-o	Diff
-o	Borrow
-•	Add the signals to the waveform window.
-•	Run/inspect the waveform.
+The graphical waveform interface will open.
 
-•	Verify that Sum = 1 whenever A and B are different (A⊕B), and Carry = 1 only when A=1 AND B=1.
+## Waveform Analysis Using DVE
 
-•	Verify that Diff = 1 whenever A and B are different (same XOR pattern as Sum), and Borrow = 1 only when A=0 AND B=1.
+Follow these steps in DVE:
 
-•	Confirm that Carry and Borrow never both go high for the same input pair, since they represent different (AND vs A'B) conditions.
+1. Expand the testbench hierarchy.
+2. Find the signals A, B, Sum, Carry, Diff and Borrow.
+3. Add the selected signals to the waveform window.
+4. Run the simulation and examine the output transitions.
+5. Check that Sum and Difference become HIGH when the two inputs are unequal.
+6. Confirm that Carry becomes HIGH only when both inputs are HIGH.
+7. Verify that Borrow becomes HIGH when A is LOW and B is HIGH.
+8. Compare the observed outputs with the expected truth table.
 
-The waveform should agree with the truth table.
+The waveform must demonstrate the correct functioning of both circuits.
 
-### Expected Result
+## Expected Result
 
-The Half Adder and Half Subtractor were realized using Verilog HDL:
+The Half Adder and Half Subtractor circuits are implemented with the following Boolean expressions:
 
-•	Sum = A⊕B, Carry = A.B
-•	Diff = A⊕B, Borrow = A'.B
+- Half Adder: Sum = A ⊕ B, Carry = A · B
+- Half Subtractor: Difference = A ⊕ B, Borrow = A' · B
 
-The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
+Both circuits are expected to produce the correct outputs for all possible input combinations. Their operation is verified through VCS simulation and DVE waveform inspection.
 
-### Output
+## OUTPUT
 
+## Viva-Voce Questions
 
-### Viva-Voce Questions
+1. Why is a Half Adder classified as a combinational circuit?
+2. What happens when two binary 1s are added together?
+3. What is the significance of the Carry output?
+4. How is a Borrow condition represented in binary subtraction?
+5. Why does a Half Adder not require a previous Carry input?
+6. What is the role of an XOR gate in arithmetic circuits?
+7. How many input combinations are possible in a one-bit arithmetic circuit?
+8. What is the difference between binary addition and binary subtraction?
+9. Why are Half Adders used in the construction of Full Adders?
+10. What is the function of a combinational logic circuit?
 
-•	What is a Half Adder, and what are its limitations compared to a Full Adder?
+## Result
 
-•	What is a Half Subtractor, and what does the Borrow output signify?
-
-•	Why is the Sum/Difference expression identical (A⊕B) for both circuits, while Carry and Borrow differ?
-
-•	What gate realizes the XOR function, and why is it central to both circuits?
-
-•	What is the purpose of a Verilog testbench?
-
-•	Why is a VCD file generated, and what does $dumpvars(0, tb) do?
-
-•	What is the purpose of ./simv?
-
-•	What is the difference between simulation and synthesis?
-
-•	How would you extend this design to a Full Adder/Full Subtractor?
-
-### Result
-
-Thus, the Half Adder and Half Subtractor were designed, implemented using Verilog HDL, successfully simulated using Synopsys VCS, and verified using Synopsys DVE.
-
+Thus, the Half Adder and Half Subtractor circuits were designed and implemented using Verilog HDL. Their outputs were successfully simulated using Synopsys VCS and examined through Synopsys DVE waveform analysis.
 
 
 
